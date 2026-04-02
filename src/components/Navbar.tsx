@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "./Navbar.module.css"; // Importando o módulo CSS
 
-const navLinks = ["Home", "Portfolio", "Services", "About Us", "Contact Us"];
+const navLinks = ["Home", "Portfolio", "Serviços", "Sobre Nós", "Contato"];
 
 const Navbar = () => {
   const [isMounted, setIsMounted] = useState(false);
@@ -44,7 +44,7 @@ const Navbar = () => {
         {/* Conteúdo da Nav envolto em relative z-10 para ficar acima do fundo */}
         <div className="relative z-10 flex items-center justify-between w-full px-8 py-4">
           <div className="font-bold text-2xl tracking-tight select-none">
-            <span className="font-black">N</span>D
+            <span className="font-black">E/</span>A
           </div>
           <ul className="flex items-center gap-8">
             {navLinks.map((link) => (

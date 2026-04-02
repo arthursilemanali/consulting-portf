@@ -8,10 +8,14 @@ const HeroSection = () => {
   // Lista de frases relacionadas a dev web
   const webDevPhrases = [
     "Search Optimization Engine (SEO)",
-    "Full Stack Development",
-    "High Performance Applications",
-    "Modern UI/UX Solutions",
-    "Cloud Infrastructure & Scalability"
+    "Desenvolvimento de Aplicações Web",
+    "Aplicações de Alta Performance",
+    "Soluções Personalizadas para Negócios",
+    "Design Responsivo e Acessível",
+    "Integração de APIs e Serviços",
+    "Manutenção e Suporte Contínuo",
+    "Consultoria em Estratégias Digitais",
+    "Transformação Digital para Empresas"
   ];
 
   return (
@@ -33,10 +37,10 @@ const HeroSection = () => {
           <div className="text-right">
             <h1 className="text-foreground font-black text-[6rem] md:text-[8rem] leading-[0.9] tracking-tight uppercase">
               <span className="block opacity-0 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-                Unit<span className="inline-block border-r-4 border-foreground pr-1">E</span>d
+                ERICK<span>&</span>
               </span>
               <span className="block text-[5rem] md:text-[6.5rem] mt-2 opacity-0 animate-fade-in-up" style={{ animationDelay: "0.5s" }}>
-                of Web
+                ali
               </span>
             </h1>
 

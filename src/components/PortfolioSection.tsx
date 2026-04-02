@@ -1,3 +1,4 @@
+import { motion, Variants } from "framer-motion";
 import portfolioBg from "@/assets/portfolio-bg.jpg";
 
 const projects = [
@@ -33,12 +34,45 @@ const projects = [
   },
 ];
 
+// Configuração da animação do container tipada com Variants
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+// Configuração da animação individual de cada card tipada com Variants
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      type: "spring",
+      stiffness: 50,
+      damping: 15,
+      duration: 0.8,
+    },
+  },
+};
+
 const PortfolioSection = () => {
   return (
     <section id="portfolio" className="relative py-32 bg-background overflow-hidden">
-      {/* Subtle background */}
+      {/* Background Image & Overlay */}
       <div className="absolute inset-0 opacity-20">
-        <img src={portfolioBg} alt="" className="w-full h-full object-cover" loading="lazy" width={1920} height={800} />
+        <img 
+          src={portfolioBg} 
+          alt="Portfolio Background" 
+          className="w-full h-full object-cover" 
+          loading="lazy" 
+          width={1920} 
+          height={800} 
+        />
       </div>
       <div className="absolute inset-0 bg-background/80" />
 
@@ -51,12 +85,19 @@ const PortfolioSection = () => {
           <div className="w-16 h-1 bg-foreground mt-6" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, i) => (
-            <div
+        {/* Grid com animação de stagger do Framer Motion */}
+        <motion.div 
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }} 
+        >
+          {projects.map((project) => (
+            <motion.div
               key={project.title}
-              className="group border border-border rounded-lg p-6 hover:bg-secondary/50 transition-all duration-300 cursor-pointer"
-              style={{ animationDelay: `${i * 0.1}s` }}
+              variants={itemVariants}
+              className="group border border-border rounded-lg p-6 hover:bg-secondary/50 transition-colors duration-300 cursor-pointer"
             >
               <span className="text-muted-foreground text-xs tracking-[0.2em] uppercase">
                 {project.category}
@@ -68,9 +109,9 @@ const PortfolioSection = () => {
                 {project.description}
               </p>
               <div className="mt-4 w-0 group-hover:w-full h-px bg-foreground/30 transition-all duration-500" />
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
