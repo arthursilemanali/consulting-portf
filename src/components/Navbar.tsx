@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import styles from "./Navbar.module.css"; // Importando o módulo CSS
 
 const navLinks = ["Home", "Portfolio", "Services", "About Us", "Contact Us"];
 
@@ -29,12 +30,7 @@ const Navbar = () => {
   return (
     <div className="fixed top-6 w-full flex justify-center z-50 pointer-events-none px-4">
       <nav
-        // Alterações principais aqui:
-        // 1. Mudamos para backdrop-blur-md (borrão médio, deixa ver os traços)
-        // 2. Adicionamos bg-white/5 (fundo 5% branco)
-        // 3. Adicionamos border border-white/10 (borda bem suave)
-        // 4. Adicionamos shadow-lg para descolar um pouco do fundo
-        className={`pointer-events-auto flex items-center justify-between w-full max-w-6xl px-8 py-4 rounded-xl text-black bg-white/5 backdrop-blur-md backdrop-invert border border-white/10 shadow-lg transition-all duration-500 ease-in-out ${
+        className={`pointer-events-auto relative overflow-hidden w-full max-w-6xl rounded-xl text-white border border-white/10 shadow-lg transition-all duration-500 ease-in-out ${
           isMounted ? "animate-fade-in" : "opacity-0"
         } ${
           isVisible
@@ -42,21 +38,27 @@ const Navbar = () => {
             : "-translate-y-24 opacity-0 pointer-events-none"
         }`}
       >
-        <div className="font-bold text-2xl tracking-tight select-none">
-          <span className="font-black">N</span>D
+        {/* Fundo Animado (CSS Module) */}
+        <div className={styles.container} />
+
+        {/* Conteúdo da Nav envolto em relative z-10 para ficar acima do fundo */}
+        <div className="relative z-10 flex items-center justify-between w-full px-8 py-4">
+          <div className="font-bold text-2xl tracking-tight select-none">
+            <span className="font-black">N</span>D
+          </div>
+          <ul className="flex items-center gap-8">
+            {navLinks.map((link) => (
+              <li key={link}>
+                <a
+                  href={`#${link.toLowerCase().replace(/\s/g, "-")}`}
+                  className="text-sm font-semibold hover:opacity-60 transition-opacity whitespace-nowrap drop-shadow-md"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link}>
-              <a
-                href={`#${link.toLowerCase().replace(/\s/g, "-")}`}
-                className="text-sm font-semibold hover:opacity-60 transition-opacity whitespace-nowrap"
-              >
-                {link}
-              </a>
-            </li>
-          ))}
-        </ul>
       </nav>
     </div>
   );

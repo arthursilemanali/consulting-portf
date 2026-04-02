@@ -1,0 +1,79 @@
+/* Navbar.module.css */
+
+.container {
+  position: absolute;
+  inset: 0;
+  background: #121313; 
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+}
+
+/* Fundo estático (LEDs apagados) */
+.container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    hsl(0 0% 15%) 1px, 
+    transparent 1px
+  );
+  background-size: 8px 8px;
+}
+
+/* LEDs acesos (brancos) e máscara animada */
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  
+  /* Cor dos LEDs alterada para Branco */
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    #ffffff 1px, 
+    transparent 1px
+  );
+  background-size: 8px 8px;
+  
+  -webkit-mask-image: linear-gradient(
+    90deg, 
+    transparent 0%, 
+    transparent 40%,
+    rgba(255,255,255, 1) 50%, 
+    transparent 60%, 
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg, 
+    transparent 0%, 
+    transparent 40%,
+    rgba(255,255,255, 1) 50%, 
+    transparent 60%, 
+    transparent 100%
+  );
+  
+  /* Tamanho ajustado para 200% para que a luz bata na borda e volte sem pausas */
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  
+  /* Tempo reduzido para 4s (mais rápido) */
+  animation: ledWave 4s ease-in-out infinite alternate;
+  
+  /* Reflexo luminoso alterado para branco */
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8)) brightness(1.2);
+}
+
+@keyframes ledWave {
+  0% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  100% {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}

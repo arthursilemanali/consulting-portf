@@ -1,8 +1,19 @@
 import heroBg from "@/assets/hero-bg.jpg";
 import Navbar from "./Navbar";
 import ServicesBar from "./ServicesBar";
+// Importe o componente TypingAnimation
+import { TypingAnimation } from "@/components/ui/typing-animation"
 
 const HeroSection = () => {
+  // Lista de frases relacionadas a dev web
+  const webDevPhrases = [
+    "Search Optimization Engine (SEO)",
+    "Full Stack Development",
+    "High Performance Applications",
+    "Modern UI/UX Solutions",
+    "Cloud Infrastructure & Scalability"
+  ];
+
   return (
     <section id="home" className="relative w-full min-h-screen flex flex-col bg-background">
       <Navbar />
@@ -28,9 +39,17 @@ const HeroSection = () => {
                 of Web
               </span>
             </h1>
-            <p className="text-muted-foreground text-lg mt-8 tracking-widest opacity-0 animate-fade-in" style={{ animationDelay: "0.8s" }}>
-              Search Optimization Engine (SEO)
-            </p>
+
+            {/* Substituição do <p> pelo TypingAnimation */}
+            <div className="mt-8 opacity-0 animate-fade-in" style={{ animationDelay: "0.8s" }}>
+              <TypingAnimation
+                words={webDevPhrases}
+                cursorStyle="block"
+                loop={true}
+                duration={100} // Velocidade da digitação
+                className="text-muted-foreground text-lg tracking-widest uppercase font-medium"
+              />
+            </div>
           </div>
         </div>
       </div>
